@@ -9,7 +9,7 @@
   "ignore_sections": ["narration script$"],
   "address_reader": "you",
   "ja_address_reader": "omit",
-  "jargon_allow": ["impacted", "AR", "抜歯", "オトガイ神経"],
+  "jargon_allow": ["impacted", "AR", "抜歯", "オトガイ神経", "舌神経"],
   "ja_kanji": "jouyou",
   "claims": [
     { "value": "7 in 100", "also": ["100人中約7人"], "cite": ["rico", "derbishi", "kang2025", "sarikov"],
@@ -17,8 +17,7 @@
     { "value": "6 in 100", "also": ["約6人"], "cite": ["rico", "kang2019", "kim2012", "cheung2010"],
       "note": "of the 7 injured, those who get better (about 4 in 5 of injuries), mostly within 6 months" },
     { "value": "1 in 100", "also": ["約1人"], "cite": ["rico", "kang2019", "cervera", "hillerup2008", "gulicher2001", "leung2019"],
-      "note": "nerve damage that does not go away; mostly mild numbness or tingling, rarely lasting pain" },
-    { "value": "1 to 3 in 1,000", "cite": ["lee", "pichler", "petroni"], "note": "lasting tongue (lingual) nerve damage" }
+      "note": "nerve damage that does not go away; mostly mild numbness or tingling, rarely lasting pain" }
   ],
   "spoken": [{ "glob": "content/3d-print-narration.md", "max_seconds": 45, "sections": "^English$" }],
   "subtitles": [{ "glob": "video/en/*.vtt", "lang": "en" }],

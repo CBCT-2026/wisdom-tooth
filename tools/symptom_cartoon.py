@@ -9,10 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORDS = {'en': ['Numb', 'Tingles', 'Feels strange', 'Hurts'],
-         'ja': ['しびれる', 'ピリピリする', 'いつもと違う', '痛む']}
+         'ja': ['しびれる', 'ピリピリする', '感覚がいつもと違う', '痛む']}
 # Furigana over a kanji above grade 6 (Japanese option C, 29 October 2026): word -> (character index, reading).
 # Japanese characters are full width, so the reading is centred on index * font size.
-RUBY = {'いつもと違う': (4, 'ちが')}
+RUBY = {'感覚がいつもと違う': (6, 'ちが')}
 FONT = 'system-ui, -apple-system, &quot;Hiragino Sans&quot;, &quot;Noto Sans JP&quot;, sans-serif'
 
 
