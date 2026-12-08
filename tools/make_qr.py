@@ -8,10 +8,19 @@ import segno
 
 IMAGES = Path(__file__).resolve().parent.parent / 'images'
 
+EN_PREFILL_BASE = (
+    'https://forms.cloud.microsoft/Pages/ResponsePage.aspx'
+    '?id=g7JUf-0iPEqpRHX3VeWDBlnVIY7qdBhEm0oWhRsB39BUMUlOMkNIN1BDMU9MTjY1UFRJMkZGRVlCSS4u'
+    '&r1edd52252cb349fc91286d1984bd028e=%22{order}%22'
+)
+
 TARGETS = [
     ('qr-home.svg', 'https://cbct-2026.github.io/wisdom-tooth/'),
     ('qr-form-en.svg', 'https://forms.cloud.microsoft/r/YUmReSXhMz'),
     ('qr-form-ja.svg', 'https://forms.cloud.microsoft/r/aGP35Gsv1u'),
+] + [
+    (f'qr-form-en-{order}.svg', EN_PREFILL_BASE.format(order=order))
+    for order in ('ABDC', 'BCAD', 'CDBA', 'DACB')
 ]
 
 for filename, url in TARGETS:
