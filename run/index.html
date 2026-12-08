@@ -143,8 +143,16 @@ const STRATA = ['EN-DS','EN-MS','EN-OH','EN-NH','JA-DS','JA-MS','JA-OH','JA-NH']
 const STORE_KEY = 'wt_runner_state_v1';
 
 const FORMS = {
-  EN: { url: 'https://forms.cloud.microsoft/r/YUmReSXhMz', qr: '../images/qr-form-en.svg', title: 'Study form (English)' },
-  JA: { url: 'https://forms.cloud.microsoft/r/aGP35Gsv1u', qr: '../images/qr-form-ja.svg', title: '研究フォーム（日本語）' }
+  EN: order => ({
+    url: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=g7JUf-0iPEqpRHX3VeWDBlnVIY7qdBhEm0oWhRsB39BUMUlOMkNIN1BDMU9MTjY1UFRJMkZGRVlCSS4u&r1edd52252cb349fc91286d1984bd028e=%22' + order + '%22',
+    qr: '../images/qr-form-en-' + order + '.svg',
+    title: 'Study form (English · Order ' + order + ' pre-filled)'
+  }),
+  JA: order => ({
+    url: 'https://forms.cloud.microsoft/r/aGP35Gsv1u',
+    qr: '../images/qr-form-ja.svg',
+    title: '研究フォーム（日本語）'
+  })
 };
 
 const NARRATION = {
@@ -263,7 +271,7 @@ function renderSession() {
   $('session-card').hidden = false;
   $('active-pid').textContent = active.pid;
   $('active-order').textContent = active.order;
-  $('open-form-link').href = FORMS[active.lang].url;
+  $('open-form-link').href = FORMS[active.lang](active.order).url;
 
   const list = $('steps-list');
   list.innerHTML = '';
@@ -415,11 +423,11 @@ $('export-csv-btn').addEventListener('click', () => {
 const qrBig = $('qr-big');
 $('show-form-qr').addEventListener('click', () => {
   if (!active) return;
-  const f = FORMS[active.lang];
+  const f = FORMS[active.lang](active.order);
   $('qr-img').src = f.qr;
   $('qr-img').alt = 'QR code: ' + f.url;
-  $('qr-title').textContent = f.title + ' · ' + active.pid + ' (' + active.order + ')';
-  $('qr-url').textContent = f.url;
+  $('qr-title').textContent = f.title + ' · ' + active.pid;
+  $('qr-url').textContent = 'Order ' + active.order + ' (auto-filled)';
   qrBig.showModal();
   if (qrBig.requestFullscreen) qrBig.requestFullscreen().catch(() => {});
 });
