@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>親知らずの抜歯と神経損傷のリスク | 3Dプリントした立体模型の音声ナレーション</title>
+<meta name="robots" content="noindex">
+<script>
+try { if (sessionStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../style.css">
+<style>
+  .audio-card { border: 1px solid var(--line); background: var(--card); padding: 20px 16px; margin-top: 16px; border-radius: 0; }
+  .audio-card p { margin: 0 0 14px; text-align: left; }
+  .audio-player { display: block; width: 100%; height: 54px; }
+  .audio-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .audio-btn { font: inherit; font-size: 16px; font-weight: 600; padding: 12px; min-height: 48px;
+    border-radius: 0; border: 0; background: var(--ar); color: var(--ar-text); cursor: pointer; }
+  .audio-btn.secondary { background: var(--bg); color: var(--accent); border: 1px solid var(--accent); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-left">
+    <a class="lang" href="../../">ホーム</a>
+    <a class="lang" href="../en/" lang="en" hreflang="en">English</a>
+    <button class="theme" id="theme" type="button" data-dark="ダークモード" data-light="ライトモード">ダークモード</button>
+  </div>
+  <img class="logo" src="../../images/nagoya-logo.png" width="85" height="64" alt="名古屋大学">
+</header>
+<main>
+  <h1>親知らずの<ruby>抜歯<rt>ばっし</rt></ruby>と神経損傷のリスク</h1>
+  <div class="audio-card">
+    <p><strong>3Dプリントした立体模型 — 音声ナレーション（約45秒）</strong></p>
+    <audio class="audio-player" id="narration" controls preload="auto" aria-label="3Dプリントした立体模型の音声ナレーション">
+      <source src="../narration-ja.m4a" type="audio/mp4">
+    </audio>
+    <div class="audio-actions">
+      <button type="button" class="audio-btn" id="play-toggle">再生する</button>
+      <button type="button" class="audio-btn secondary" id="replay-btn">最初から再生</button>
+    </div>
+  </div>
+  <section class="refs">
+<details>
+  <summary><h2>参考にした論文</h2></summary>
+  <ol lang="en">
+    <li>Rico-Barroso L, Barroso-Medel M, Gutiérrez-Pérez J, Serrera-Figallo M, Torres-Lagares D. Coronectomy as an alternative technique to complete extraction of mandibular third molars with risk of nerve injury. Med Oral Patol Oral Cir Bucal. 2026;31(1):e19-e30. <a href="https://doi.org/10.4317/medoral.27459" target="_blank" rel="noopener">doi.org/10.4317/medoral.27459</a></li>
+    <li>Derbishi AA, Altayyar RA, Alsubaiei AS, et al. Coronectomy versus total extraction for third molar surgery: a systematic review and meta-analysis. Cureus. 2026;18(3):e105646. <a href="https://doi.org/10.7759/cureus.105646" target="_blank" rel="noopener">doi.org/10.7759/cureus.105646</a></li>
+    <li>Kang FW, Yuan XR, Li GC, et al. Coronectomy in lower third molar surgery: a systematic review and meta-analysis. J Oral Maxillofac Surg. 2025;83(5):601-615. <a href="https://doi.org/10.1016/j.joms.2025.01.014" target="_blank" rel="noopener">doi.org/10.1016/j.joms.2025.01.014</a></li>
+    <li>Kang F, Sah MK, Fei G. Determining the risk relationship associated with inferior alveolar nerve injury following removal of mandibular third molar teeth: a systematic review. J Stomatol Oral Maxillofac Surg. 2019;121(1):63-69. <a href="https://doi.org/10.1016/j.jormas.2019.06.010" target="_blank" rel="noopener">doi.org/10.1016/j.jormas.2019.06.010</a></li>
+    <li>Cervera-Espert J, Pérez-Martínez S, Cervera-Ballester J, et al. Coronectomy of impacted mandibular third molars: a meta-analysis and systematic review of the literature. Med Oral Patol Oral Cir Bucal. 2016;21(4):e505-e513. <a href="https://doi.org/10.4317/medoral.21074" target="_blank" rel="noopener">doi.org/10.4317/medoral.21074</a></li>
+    <li>Sarikov R, Juodzbalys G. Inferior alveolar nerve injury after mandibular third molar extraction: a literature review. J Oral Maxillofac Res. 2014;5(4):e1. <a href="https://doi.org/10.5037/jomr.2014.5401" target="_blank" rel="noopener">doi.org/10.5037/jomr.2014.5401</a></li>
+    <li>Faculty of Dental Surgery, Royal College of Surgeons of England. Parameters of care for patients undergoing mandibular third molar surgery. London: RCS England; 2020. <a href="https://www.rcseng.ac.uk/-/media/Files/RCS/FDS/3rd-molar-guidelines--April-2021-v3.pdf" target="_blank" rel="noopener">rcseng.ac.uk</a></li>
+  </ol>
+</details>
+  </section>
+  <p class="disclaimer">このページは、名古屋大学の研究のためのものです。音声はナレーション付き動画 第3.1版と同じです。</p>
+</main>
+<script src="../../theme.js"></script>
+<script>
+const audio = document.getElementById('narration');
+const playBtn = document.getElementById('play-toggle');
+const sync = () => { playBtn.textContent = audio.paused ? '再生する' : '一時停止'; };
+playBtn.addEventListener('click', () => { if (audio.paused) audio.play(); else audio.pause(); });
+document.getElementById('replay-btn').addEventListener('click', () => { audio.currentTime = 0; audio.play(); });
+audio.addEventListener('play', sync);
+audio.addEventListener('pause', sync);
+audio.addEventListener('ended', sync);
+</script>
+</body>
+</html>

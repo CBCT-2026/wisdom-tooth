@@ -23,8 +23,9 @@ try { sessionStorage.removeItem('theme'); } catch (e) {}
   .pick .pick-off { background: var(--card); color: var(--muted); border: 1px dashed var(--line); }
   .pick a small, .pick .pick-off small { display: block; font-size: 14px; font-weight: 400; }
   .pick-qr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-  .pick-qr button { font: inherit; font-size: 15px; font-weight: 600; padding: 11px 8px; min-height: 44px;
-    border: 1px solid var(--accent); border-radius: 0; background: var(--bg); color: var(--accent); cursor: pointer; }
+  .pick-qr button, .pick-qr a { font: inherit; font-size: 15px; font-weight: 600; padding: 11px 8px; min-height: 44px;
+    border: 1px solid var(--accent); border-radius: 0; background: var(--bg); color: var(--accent); cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
   .qr { margin: 28px 0 24px; text-align: center; }
   .qr button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--text); }
   .qr img { display: block; width: 160px; height: 160px; margin: 0 auto 8px; padding: 8px; background: #fff; border-radius: 0; }
@@ -44,11 +45,29 @@ try { sessionStorage.removeItem('theme'); } catch (e) {}
   <div class="top"><button class="theme" id="theme" type="button" data-dark="Dark mode" data-dark-ja="ダークモード" data-light="Light mode" data-light-ja="ライトモード">Dark mode</button></div>
   <h1>Wisdom tooth removal: the risk to your nerve<span lang="ja">親知らずの<ruby>抜歯<rt>ばっし</rt></ruby>と神経損傷のリスク</span></h1>
   <p class="lead">Choose a page and language<br><span lang="ja">ページと言語を選んでください</span></p>
+  <section class="choice" aria-labelledby="sheet">
+    <h2 id="sheet">2D information sheet<span lang="ja">2D説明シート</span></h2>
+    <div class="pick">
+      <a href="pamphlet/wisdom-tooth-information-sheet-EN.pdf" target="_blank" rel="noopener" aria-label="2D information sheet, English PDF (view)">English<small>View PDF</small></a>
+      <a href="pamphlet/wisdom-tooth-information-sheet-JA.pdf" lang="ja" target="_blank" rel="noopener" aria-label="2D説明シート、日本語PDF（表示）">日本語<small>PDFを見る</small></a>
+    </div>
+    <div class="pick-qr">
+      <a href="pamphlet/wisdom-tooth-information-sheet-EN.pdf" download="wisdom-tooth-information-sheet-EN.pdf">Download EN PDF</a>
+      <a href="pamphlet/wisdom-tooth-information-sheet-JA.pdf" lang="ja" download="wisdom-tooth-information-sheet-JA.pdf">日本語PDFをダウンロード</a>
+    </div>
+  </section>
   <section class="choice" aria-labelledby="ar">
     <h2 id="ar">AR web page<span lang="ja">ARウェブページ</span></h2>
     <div class="pick">
       <a href="en/" aria-label="AR web page, English">English</a>
       <a href="ja/" lang="ja" aria-label="ARウェブページ、日本語">日本語</a>
+    </div>
+  </section>
+  <section class="choice" aria-labelledby="model-audio">
+    <h2 id="model-audio">3D printed model (audio narration)<span lang="ja">3Dプリントした立体模型（音声ナレーション）</span></h2>
+    <div class="pick">
+      <a href="audio/en/" aria-label="3D printed model audio narration, English">English</a>
+      <a href="audio/ja/" lang="ja" aria-label="3Dプリントした立体模型の音声ナレーション、日本語">日本語</a>
     </div>
   </section>
   <section class="choice" aria-labelledby="video">
