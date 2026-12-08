@@ -165,10 +165,31 @@ const NARRATION = {
 };
 
 const MATERIAL_INFO = {
-  A: lang => ({ name: 'A: 2D information sheet', note: 'Hand over the printed A4 sheet (' + lang + ')', href: null }),
-  B: lang => ({ name: 'B: AR web page', note: 'Open interactive 3D / AR page', href: lang === 'JA' ? '../ja/' : '../en/' }),
-  C: lang => ({ name: 'C: 3D printed model', note: 'Hand over 3D model + play/read 45s narration', href: null }),
-  D: lang => ({ name: 'D: narrated video', note: 'Open 45s narrated video with sound', href: lang === 'JA' ? '../video/ja/' : '../video/en/' })
+  A: lang => ({
+    name: 'A: 2D information sheet',
+    note: 'Hand over the printed A4 sheet (' + lang + ')',
+    href: lang === 'JA' ? '../pamphlet/wisdom-tooth-information-sheet-JA.pdf' : '../pamphlet/wisdom-tooth-information-sheet-EN.pdf',
+    btnLabel: 'PDF'
+  }),
+  B: lang => ({
+    name: 'B: AR web page',
+    note: 'Open interactive 3D / AR page',
+    href: lang === 'JA' ? '../ja/' : '../en/',
+    btnLabel: 'Open'
+  }),
+  C: lang => ({
+    name: 'C: 3D printed model',
+    note: 'Hand over 3D model + play 45s narration audio below',
+    href: lang === 'JA' ? '../audio/ja/' : '../audio/en/',
+    btnLabel: 'Audio page',
+    audioSrc: lang === 'JA' ? '../audio/narration-ja.m4a' : '../audio/narration-en.m4a'
+  }),
+  D: lang => ({
+    name: 'D: narrated video',
+    note: 'Open 45s narrated video with sound',
+    href: lang === 'JA' ? '../video/ja/' : '../video/en/',
+    btnLabel: 'Open'
+  })
 };
 
 function loadState() {
@@ -260,11 +281,20 @@ function renderSession() {
       a.href = info.href;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.textContent = 'Open';
+      a.textContent = info.btnLabel || 'Open';
       li.appendChild(a);
     }
+    if (info.audioSrc) {
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.preload = 'auto';
+      audio.src = info.audioSrc;
+      audio.style.cssText = 'width:100%;margin-top:6px;height:44px;';
+      audio.addEventListener('click', e => e.stopPropagation());
+      li.appendChild(audio);
+    }
     li.addEventListener('click', e => {
-      if (e.target.tagName === 'A') return;
+      if (e.target.tagName === 'A' || e.target.tagName === 'AUDIO') return;
       active.stepIdx = idx;
       resetTimer();
       renderSession();
