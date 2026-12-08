@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session runner | Wisdom Tooth Education Models Study</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+<style>
+  main { max-width: 680px; }
+  main p, main li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  .sub { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .card { border: 1px solid var(--line); background: var(--card); padding: 16px; margin-bottom: 16px; border-radius: 0; }
+  .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  .btn { font: inherit; font-size: 15px; font-weight: 600; padding: 11px 12px; min-height: 44px;
+    border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--text);
+    cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--ar); color: var(--ar-text); }
+  .btn-primary { width: 100%; border: 0; background: var(--ar); color: var(--ar-text); font-size: 17px; padding: 14px; }
+  .btn-outline { border-color: var(--accent); color: var(--accent); }
+  .meta-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .pid { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.02em; }
+  .order-badge { font-size: 1.1rem; font-weight: 700; border: 1px solid var(--text); padding: 3px 10px; background: var(--bg); }
+  .timer-box { border: 2px solid var(--text); background: var(--bg); padding: 14px; margin-bottom: 14px; text-align: center; }
+  .timer-box.done { background: var(--text); color: var(--bg); }
+  .timer-display { font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .timer-status { font-size: 14px; margin-top: 4px; color: var(--muted); }
+  .timer-box.done .timer-status { color: var(--bg); font-weight: 600; }
+  .timer-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  .timer-actions .btn { flex: 1 1 110px; }
+  .steps { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
+  .step { border: 1px solid var(--line); background: var(--bg); padding: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .step.active { border: 2px solid var(--accent); }
+  .step.completed { opacity: 0.65; }
+  .step-title { font-weight: 700; font-size: 16px; }
+  .step-sub { font-size: 14px; color: var(--muted); }
+  .narration { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; }
+  .narration summary { cursor: pointer; font-weight: 600; }
+  .narration p { margin: 8px 0 0; }
+  .log-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .log-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .log-table th, .log-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+  .log-table th { background: var(--bg); }
+  .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; font-size: 13px; }
+  .count-cell { border: 1px solid var(--line); background: var(--bg); padding: 6px; text-align: center; }
+  .count-cell strong { display: block; font-size: 15px; }
+  #qr-big { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000; }
+  #qr-big[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  #qr-big .qr-title { margin: 0; font-size: min(22px, 5.2vw); font-weight: 700; text-align: center; padding: 0 16px; }
+  #qr-big img { width: min(84vw, 64vh); height: min(84vw, 64vh); }
+  #qr-big .qr-url { margin: 0; font-size: min(17px, 4vw); white-space: nowrap; text-align: center; padding: 0 16px; }
+  #qr-big button { font: inherit; font-size: 18px; padding: 10px 22px; border-radius: 0; border: 1px solid #231f20; background: #fff; color: #231f20; cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-left">
+    <a class="lang" href="../">Home</a>
+    <button class="theme" id="theme" type="button" data-dark="Dark mode" data-light="Light mode">Dark mode</button>
+  </div>
+  <img class="logo" src="../images/nagoya-logo.png" width="85" height="64" alt="Nagoya University">
+</header>
+
+<main>
+  <h1>Researcher session runner</h1>
+  <p class="sub">Williams design (ABDC / BCAD / CDBA / DACB, blocks of 4, seed 20261207). Matches <code>participant_order_list_williams_students.xlsx</code> row-for-row.</p>
+
+  <section class="card" aria-label="New participant">
+    <h2>1. Select stratum &amp; start</h2>
+    <div class="grid-2" role="group" aria-label="Form language">
+      <button type="button" class="btn" data-lang="EN" aria-pressed="true">English (EN)</button>
+      <button type="button" class="btn" data-lang="JA" aria-pressed="false">日本語 (JA)</button>
+    </div>
+    <div class="grid-4" role="group" aria-label="Field of study">
+      <button type="button" class="btn" data-field="DS" aria-pressed="true">DS · Dental</button>
+      <button type="button" class="btn" data-field="MS" aria-pressed="false">MS · Medical</button>
+      <button type="button" class="btn" data-field="OH" aria-pressed="false">OH · Other health</button>
+      <button type="button" class="btn" data-field="NH" aria-pressed="false">NH · Non-health</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="start-btn">Start next participant (<span id="next-preview">EN-DS-001</span>)</button>
+  </section>
+
+  <section class="card" id="session-card" hidden aria-label="Active session">
+    <div class="meta-row">
+      <span class="pid" id="active-pid">EN-DS-001</span>
+      <span class="order-badge" id="active-order">DACB</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <div class="timer-display" id="timer-display">0:45</div>
+      <div class="timer-status" id="timer-status">Quiet timer ready (silent visual cue at 0:00)</div>
+      <div class="timer-actions">
+        <button type="button" class="btn btn-outline" id="timer-toggle">Start 45s</button>
+        <button type="button" class="btn" id="timer-reset">Reset</button>
+        <button type="button" class="btn" id="step-next">Next material →</button>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps-list"></ol>
+
+    <div class="grid-2">
+      <button type="button" class="btn btn-primary" id="show-form-qr">Show form QR (full screen)</button>
+      <a class="btn btn-outline" id="open-form-link" href="https://forms.cloud.microsoft/r/YUmReSXhMz" target="_blank" rel="noopener">Open form in new tab</a>
+    </div>
+
+    <details class="narration">
+      <summary>3D printed model narration script (45 s)</summary>
+      <div id="narration-text"></div>
+    </details>
+  </section>
+
+  <section class="card" aria-label="Stratum counts and log">
+    <h2>Strata progress (this browser)</h2>
+    <div class="counts" id="counts-grid"></div>
+    <div class="log-controls">
+      <button type="button" class="btn" id="undo-btn">Undo last</button>
+      <button type="button" class="btn" id="set-row-btn">Set next row #</button>
+      <button type="button" class="btn" id="export-csv-btn">Download CSV log</button>
+    </div>
+    <table class="log-table" id="log-table" hidden>
+      <thead><tr><th>Time</th><th>Participant ID</th><th>Order</th></tr></thead>
+      <tbody id="log-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<dialog id="qr-big" aria-label="Full-screen form QR code">
+  <p class="qr-title" id="qr-title"></p>
+  <img id="qr-img" src="../images/qr-form-en.svg" alt="Form QR code">
+  <p class="qr-url" id="qr-url"></p>
+  <button type="button" id="qr-close">Close / <span lang="ja">閉じる</span></button>
+</dialog>
+
+<script src="../theme.js"></script>
+<script>
+// Exact Williams-design allocation table (seed 20261207, 10 blocks of 4 = 40 rows per stratum).
+const ORDERS = {"EN-DS":["DACB","CDBA","ABDC","BCAD","ABDC","DACB","CDBA","BCAD","DACB","ABDC","BCAD","CDBA","CDBA","BCAD","DACB","ABDC","DACB","ABDC","CDBA","BCAD","BCAD","DACB","CDBA","ABDC","CDBA","ABDC","BCAD","DACB","DACB","CDBA","ABDC","BCAD","ABDC","BCAD","CDBA","DACB","ABDC","CDBA","BCAD","DACB"],"EN-MS":["ABDC","DACB","CDBA","BCAD","ABDC","BCAD","DACB","CDBA","BCAD","DACB","CDBA","ABDC","BCAD","DACB","CDBA","ABDC","BCAD","CDBA","DACB","ABDC","BCAD","DACB","ABDC","CDBA","ABDC","BCAD","CDBA","DACB","BCAD","CDBA","DACB","ABDC","BCAD","ABDC","CDBA","DACB","DACB","CDBA","BCAD","ABDC"],"EN-OH":["DACB","ABDC","BCAD","CDBA","CDBA","BCAD","DACB","ABDC","ABDC","DACB","CDBA","BCAD","CDBA","BCAD","DACB","ABDC","DACB","BCAD","CDBA","ABDC","BCAD","DACB","ABDC","CDBA","CDBA","BCAD","ABDC","DACB","CDBA","DACB","BCAD","ABDC","BCAD","ABDC","DACB","CDBA","BCAD","DACB","CDBA","ABDC"],"EN-NH":["DACB","ABDC","CDBA","BCAD","BCAD","CDBA","ABDC","DACB","ABDC","DACB","CDBA","BCAD","ABDC","BCAD","DACB","CDBA","DACB","BCAD","CDBA","ABDC","DACB","ABDC","BCAD","CDBA","CDBA","ABDC","BCAD","DACB","CDBA","DACB","BCAD","ABDC","BCAD","DACB","CDBA","ABDC","ABDC","DACB","CDBA","BCAD"],"JA-DS":["ABDC","DACB","BCAD","CDBA","ABDC","BCAD","CDBA","DACB","ABDC","DACB","CDBA","BCAD","CDBA","DACB","BCAD","ABDC","BCAD","DACB","CDBA","ABDC","DACB","ABDC","CDBA","BCAD","DACB","CDBA","BCAD","ABDC","ABDC","CDBA","DACB","BCAD","CDBA","DACB","ABDC","BCAD","DACB","BCAD","CDBA","ABDC"],"JA-MS":["ABDC","DACB","BCAD","CDBA","ABDC","BCAD","DACB","CDBA","DACB","BCAD","ABDC","CDBA","BCAD","CDBA","ABDC","DACB","CDBA","BCAD","DACB","ABDC","CDBA","BCAD","DACB","ABDC","CDBA","DACB","BCAD","ABDC","ABDC","BCAD","CDBA","DACB","ABDC","BCAD","DACB","CDBA","ABDC","BCAD","DACB","CDBA"],"JA-OH":["BCAD","CDBA","DACB","ABDC","ABDC","BCAD","DACB","CDBA","DACB","CDBA","BCAD","ABDC","DACB","ABDC","CDBA","BCAD","DACB","BCAD","ABDC","CDBA","DACB","ABDC","BCAD","CDBA","CDBA","BCAD","ABDC","DACB","DACB","BCAD","CDBA","ABDC","BCAD","CDBA","DACB","ABDC","DACB","CDBA","ABDC","BCAD"],"JA-NH":["DACB","BCAD","ABDC","CDBA","CDBA","BCAD","ABDC","DACB","ABDC","CDBA","BCAD","DACB","DACB","BCAD","ABDC","CDBA","CDBA","ABDC","DACB","BCAD","ABDC","CDBA","BCAD","DACB","CDBA","ABDC","BCAD","DACB","CDBA","BCAD","ABDC","DACB","BCAD","CDBA","DACB","ABDC","BCAD","CDBA","DACB","ABDC"]};
+
+const STRATA = ['EN-DS','EN-MS','EN-OH','EN-NH','JA-DS','JA-MS','JA-OH','JA-NH'];
+const STORE_KEY = 'wt_runner_state_v1';
+
+const FORMS = {
+  EN: { url: 'https://forms.cloud.microsoft/r/YUmReSXhMz', qr: '../images/qr-form-en.svg', title: 'Study form (English)' },
+  JA: { url: 'https://forms.cloud.microsoft/r/aGP35Gsv1u', qr: '../images/qr-form-ja.svg', title: '研究フォーム（日本語）' }
+};
+
+const NARRATION = {
+  EN: [
+    'This is an impacted lower wisdom tooth. Its roots wrap around a nerve. Taking it out can damage the nerve and make your lip and chin numb.',
+    'The red part is the nerve. It gives feeling to the lower teeth, gums, lip and chin.',
+    'As the tooth comes out, the nerve can be pressed or cut.',
+    'For a tooth like this, rates vary, but about 7 in 100 may get nerve damage. Most get better, often within 6 months. About 1 in 100 may have damage that does not go away, and for most of them it is mild.',
+    'So it is a good idea to see a specialist (an oral surgeon) first.'
+  ],
+  JA: [
+    'これは、下あごの骨に埋まっている親知らずです。歯根が神経を取り囲んでいます。',
+    '赤い部分は神経で、下の歯や歯茎、下唇、あご先の感覚を伝えています。',
+    '抜歯の際に神経が圧迫されたり傷ついたりして、下唇やあご先がしびれることがあります。',
+    'このような歯では、差はありますが、100人中約7人で神経が傷つく可能性があります。多くは半年ほどで回復します。約1人では長く残る可能性がありますが、その多くは軽いしびれです。',
+    'そのため、抜歯前に口腔外科の専門医に相談することをお勧めします。'
+  ]
+};
+
+const MATERIAL_INFO = {
+  A: lang => ({ name: 'A: 2D information sheet', note: 'Hand over the printed A4 sheet (' + lang + ')', href: null }),
+  B: lang => ({ name: 'B: AR web page', note: 'Open interactive 3D / AR page', href: lang === 'JA' ? '../ja/' : '../en/' }),
+  C: lang => ({ name: 'C: 3D printed model', note: 'Hand over 3D model + play/read 45s narration', href: null }),
+  D: lang => ({ name: 'D: narrated video', note: 'Open 45s narrated video with sound', href: lang === 'JA' ? '../video/ja/' : '../video/en/' })
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { counts: Object.fromEntries(STRATA.map(s => [s, 0])), log: [] };
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let state = loadState();
+let selLang = 'EN';
+let selField = 'DS';
+let active = null; // { pid, lang, stratum, order, stepIdx }
+let secondsLeft = 45;
+let timerId = null;
+
+const $ = id => document.getElementById(id);
+
+function currentStratum() { return selLang + '-' + selField; }
+function fmtId(stratum, n) { return stratum + '-' + String(n).padStart(3, '0'); }
+
+function updatePreview() {
+  const s = currentStratum();
+  const nextNum = (state.counts[s] || 0) + 1;
+  $('next-preview').textContent = fmtId(s, nextNum);
+}
+
+function renderCountsAndLog() {
+  const grid = $('counts-grid');
+  grid.innerHTML = '';
+  STRATA.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'count-cell';
+    div.innerHTML = '<span>' + s + '</span><strong>' + (state.counts[s] || 0) + ' / 40</strong>';
+    grid.appendChild(div);
+  });
+  const tbody = $('log-body');
+  tbody.innerHTML = '';
+  if (state.log.length === 0) {
+    $('log-table').hidden = true;
+    return;
+  }
+  $('log-table').hidden = false;
+  state.log.slice(-12).reverse().forEach(entry => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + entry.time + '</td><td><strong>' + entry.pid + '</strong></td><td>' + entry.order + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function stopTimer() {
+  if (timerId !== null) { clearInterval(timerId); timerId = null; }
+  $('timer-toggle').textContent = secondsLeft === 45 ? 'Start 45s' : 'Resume';
+}
+
+function resetTimer() {
+  stopTimer();
+  secondsLeft = 45;
+  $('timer-box').classList.remove('done');
+  $('timer-display').textContent = '0:45';
+  $('timer-status').textContent = 'Quiet timer ready (silent visual cue at 0:00)';
+  $('timer-toggle').textContent = 'Start 45s';
+}
+
+function renderSession() {
+  if (!active) { $('session-card').hidden = true; return; }
+  $('session-card').hidden = false;
+  $('active-pid').textContent = active.pid;
+  $('active-order').textContent = active.order;
+  $('open-form-link').href = FORMS[active.lang].url;
+
+  const list = $('steps-list');
+  list.innerHTML = '';
+  const codes = active.order.split('');
+  codes.forEach((code, idx) => {
+    const info = MATERIAL_INFO[code](active.lang);
+    const li = document.createElement('li');
+    li.className = 'step' + (idx === active.stepIdx ? ' active' : '') + (idx < active.stepIdx ? ' completed' : '');
+    const left = document.createElement('div');
+    left.innerHTML = '<div class="step-title">' + (idx + 1) + '. ' + info.name + '</div><div class="step-sub">' + info.note + '</div>';
+    li.appendChild(left);
+    if (info.href) {
+      const a = document.createElement('a');
+      a.className = 'btn btn-outline';
+      a.href = info.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Open';
+      li.appendChild(a);
+    }
+    li.addEventListener('click', e => {
+      if (e.target.tagName === 'A') return;
+      active.stepIdx = idx;
+      resetTimer();
+      renderSession();
+    });
+    list.appendChild(li);
+  });
+
+  const nar = $('narration-text');
+  nar.innerHTML = NARRATION[active.lang].map(p => '<p>' + p + '</p>').join('');
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  selLang = b.dataset.lang;
+  document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  updatePreview();
+}));
+
+document.querySelectorAll('[data-field]').forEach(b => b.addEventListener('click', () => {
+  selField = b.dataset.field;
+  document.querySelectorAll('[data-field]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  updatePreview();
+}));
+
+$('start-btn').addEventListener('click', () => {
+  const stratum = currentStratum();
+  const idx = state.counts[stratum] || 0;
+  if (idx >= ORDERS[stratum].length) {
+    alert(stratum + ' reached 40 rows. Generate additional blocks before continuing.');
+    return;
+  }
+  const num = idx + 1;
+  const pid = fmtId(stratum, num);
+  const order = ORDERS[stratum][idx];
+  state.counts[stratum] = num;
+  const now = new Date();
+  const timeStr = now.toISOString().slice(0, 16).replace('T', ' ');
+  state.log.push({ time: timeStr, pid, stratum, lang: selLang, order });
+  saveState();
+  active = { pid, lang: selLang, stratum, order, stepIdx: 0 };
+  resetTimer();
+  updatePreview();
+  renderCountsAndLog();
+  renderSession();
+});
+
+$('timer-toggle').addEventListener('click', () => {
+  if (timerId !== null) {
+    stopTimer();
+    $('timer-status').textContent = 'Paused';
+    return;
+  }
+  if (secondsLeft <= 0) resetTimer();
+  $('timer-toggle').textContent = 'Pause';
+  $('timer-status').textContent = 'Running (silent)…';
+  timerId = setInterval(() => {
+    secondsLeft -= 1;
+    const s = Math.max(0, secondsLeft);
+    $('timer-display').textContent = '0:' + String(s).padStart(2, '0');
+    if (secondsLeft <= 0) {
+      stopTimer();
+      $('timer-box').classList.add('done');
+      $('timer-status').textContent = '45 seconds up — switch to next material';
+      $('timer-toggle').textContent = 'Restart 45s';
+    }
+  }, 1000);
+});
+
+$('timer-reset').addEventListener('click', resetTimer);
+
+$('step-next').addEventListener('click', () => {
+  if (!active) return;
+  if (active.stepIdx < 3) {
+    active.stepIdx += 1;
+    resetTimer();
+    renderSession();
+  } else {
+    stopTimer();
+    $('timer-status').textContent = 'All 4 materials viewed — show Form QR below';
+  }
+});
+
+$('undo-btn').addEventListener('click', () => {
+  if (state.log.length === 0) return;
+  const last = state.log.pop();
+  state.counts[last.stratum] = Math.max(0, (state.counts[last.stratum] || 1) - 1);
+  saveState();
+  if (active && active.pid === last.pid) active = null;
+  updatePreview();
+  renderCountsAndLog();
+  renderSession();
+});
+
+$('set-row-btn').addEventListener('click', () => {
+  const s = currentStratum();
+  const current = state.counts[s] || 0;
+  const val = prompt('How many participants have ALREADY been used in ' + s + '? (0–40)', String(current));
+  if (val === null) return;
+  const parsed = parseInt(val, 10);
+  if (Number.isNaN(parsed) || parsed < 0 || parsed > 40) return;
+  state.counts[s] = parsed;
+  saveState();
+  updatePreview();
+  renderCountsAndLog();
+});
+
+$('export-csv-btn').addEventListener('click', () => {
+  const rows = [['Time_UTC', 'Participant_ID', 'Stratum', 'Language', 'Order']];
+  state.log.forEach(e => rows.push([e.time, e.pid, e.stratum, e.lang, e.order]));
+  const csv = rows.map(r => r.join(',')).join('\n') + '\n';
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wisdom-tooth-session-log.csv';
+  a.click();
+});
+
+// Full-screen form QR dialog
+const qrBig = $('qr-big');
+$('show-form-qr').addEventListener('click', () => {
+  if (!active) return;
+  const f = FORMS[active.lang];
+  $('qr-img').src = f.qr;
+  $('qr-img').alt = 'QR code: ' + f.url;
+  $('qr-title').textContent = f.title + ' · ' + active.pid + ' (' + active.order + ')';
+  $('qr-url').textContent = f.url;
+  qrBig.showModal();
+  if (qrBig.requestFullscreen) qrBig.requestFullscreen().catch(() => {});
+});
+const closeQr = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); qrBig.close(); };
+$('qr-close').addEventListener('click', closeQr);
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && qrBig.open) qrBig.close(); });
+
+updatePreview();
+renderCountsAndLog();
+</script>
+</body>
+</html>

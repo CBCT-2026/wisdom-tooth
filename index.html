@@ -22,14 +22,20 @@ try { sessionStorage.removeItem('theme'); } catch (e) {}
     background: var(--ar); color: var(--ar-text); text-decoration: none; font-weight: 600; font-size: 18px; }
   .pick .pick-off { background: var(--card); color: var(--muted); border: 1px dashed var(--line); }
   .pick a small, .pick .pick-off small { display: block; font-size: 14px; font-weight: 400; }
-  .qr { margin: 28px 0 32px; text-align: center; }
+  .pick-qr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .pick-qr button { font: inherit; font-size: 15px; font-weight: 600; padding: 11px 8px; min-height: 44px;
+    border: 1px solid var(--accent); border-radius: 0; background: var(--bg); color: var(--accent); cursor: pointer; }
+  .qr { margin: 28px 0 24px; text-align: center; }
   .qr button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--text); }
   .qr img { display: block; width: 160px; height: 160px; margin: 0 auto 8px; padding: 8px; background: #fff; border-radius: 0; }
   .qr span { text-decoration: underline; }
+  .runner-link { text-align: center; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .runner-link a { color: var(--muted); }
   #qr-big { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000; }
-  #qr-big[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
-  #qr-big img { width: min(88vw, 70vh); height: min(88vw, 70vh); }
-  #qr-big p { margin: 0; font-size: min(18px, 4.2vw); white-space: nowrap; text-align: center; padding: 0 16px; }
+  #qr-big[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  #qr-big .qr-title { margin: 0; font-size: min(22px, 5.2vw); font-weight: 700; text-align: center; padding: 0 16px; }
+  #qr-big img { width: min(84vw, 64vh); height: min(84vw, 64vh); }
+  #qr-big .qr-url { margin: 0; font-size: min(17px, 4vw); white-space: nowrap; text-align: center; padding: 0 16px; }
   #qr-big button { font: inherit; font-size: 18px; padding: 10px 22px; border-radius: 0; border: 1px solid #231f20; background: #fff; color: #231f20; cursor: pointer; }
 </style>
 </head>
@@ -46,10 +52,10 @@ try { sessionStorage.removeItem('theme'); } catch (e) {}
     </div>
   </section>
   <section class="choice" aria-labelledby="video">
-    <h2 id="video">Narrated video<span lang="ja">ナレーション動画</span></h2>
+    <h2 id="video">Narrated video<span lang="ja">ナレーション付き動画</span></h2>
     <div class="pick">
       <a href="video/en/" aria-label="Narrated video, English">English</a>
-      <a href="video/ja/" lang="ja" aria-label="ナレーション動画、日本語">日本語</a>
+      <a href="video/ja/" lang="ja" aria-label="ナレーション付き動画、日本語">日本語</a>
     </div>
   </section>
   <section class="choice" aria-labelledby="form">
@@ -59,25 +65,40 @@ try { sessionStorage.removeItem('theme'); } catch (e) {}
       <a href="https://forms.cloud.microsoft/r/YUmReSXhMz" target="_blank" rel="noopener" aria-label="Study form, English (opens in a new tab)">English</a>
       <a href="https://forms.cloud.microsoft/r/aGP35Gsv1u" lang="ja" target="_blank" rel="noopener" aria-label="研究フォーム、日本語（新しいタブで開きます）">日本語</a>
     </div>
+    <div class="pick-qr">
+      <button type="button" aria-haspopup="dialog" data-qr-src="images/qr-form-en.svg" data-qr-title="Study form (English)" data-qr-url="https://forms.cloud.microsoft/r/YUmReSXhMz">EN form QR (full screen)</button>
+      <button type="button" lang="ja" aria-haspopup="dialog" data-qr-src="images/qr-form-ja.svg" data-qr-title="研究フォーム（日本語）" data-qr-url="https://forms.cloud.microsoft/r/aGP35Gsv1u">日本語フォームQR（全画面）</button>
+    </div>
   </section>
   <div class="qr">
-    <button type="button" id="qr-open" aria-haspopup="dialog">
+    <button type="button" id="qr-open" aria-haspopup="dialog" data-qr-src="images/qr-home.svg" data-qr-title="Study home page" data-qr-url="https://cbct-2026.github.io/wisdom-tooth/">
       <img src="images/qr-home.svg" alt="QR code for this page">
       <span>Show QR code full screen</span><br><span lang="ja">QRコードを全画面で表示</span>
     </button>
   </div>
+  <p class="runner-link"><a href="run/">Researcher session runner</a></p>
 </main>
-<dialog id="qr-big" aria-label="QR code for this page">
-  <img src="images/qr-home.svg" alt="QR code: https://cbct-2026.github.io/wisdom-tooth/">
-  <p>https://cbct-2026.github.io/wisdom-tooth/</p>
+<dialog id="qr-big" aria-label="Full-screen QR code">
+  <p class="qr-title" id="qr-title">Study home page</p>
+  <img id="qr-img" src="images/qr-home.svg" alt="QR code: https://cbct-2026.github.io/wisdom-tooth/">
+  <p class="qr-url" id="qr-url">https://cbct-2026.github.io/wisdom-tooth/</p>
   <button type="button" id="qr-close">Close / <span lang="ja">閉じる</span></button>
 </dialog>
 <script src="theme.js"></script>
 <script>
 const qrBig = document.getElementById('qr-big');
-document.getElementById('qr-open').addEventListener('click', () => {
-  qrBig.showModal();
-  if (qrBig.requestFullscreen) qrBig.requestFullscreen().catch(() => {});
+const qrImg = document.getElementById('qr-img');
+const qrTitle = document.getElementById('qr-title');
+const qrUrl = document.getElementById('qr-url');
+document.querySelectorAll('[data-qr-src]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    qrImg.src = btn.dataset.qrSrc;
+    qrImg.alt = 'QR code: ' + btn.dataset.qrUrl;
+    qrTitle.textContent = btn.dataset.qrTitle;
+    qrUrl.textContent = btn.dataset.qrUrl;
+    qrBig.showModal();
+    if (qrBig.requestFullscreen) qrBig.requestFullscreen().catch(() => {});
+  });
 });
 const closeQr = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); qrBig.close(); };
 document.getElementById('qr-close').addEventListener('click', closeQr);
